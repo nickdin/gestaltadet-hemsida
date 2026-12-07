@@ -2,8 +2,9 @@
 
 from html import escape
 
+from builder.catalogue import ADDRESS
+
 SITE = "https://gestaltadet.se/"
-CATALOGUE = SITE + "katalog/"
 
 FOOTER = (
     'Licens: <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. '
@@ -23,7 +24,7 @@ def page(address: str, title: str, main: str) -> str:
         _choice(href, label, current)
         for href, label, current in (
             (root, "Artiklar", not address),
-            (CATALOGUE, "Katalog", False),
+            (ADDRESS, "Katalog", False),
             (root.removeprefix("./") + "om-mig/", "Om mig", address == "om-mig/"),
         )
     )

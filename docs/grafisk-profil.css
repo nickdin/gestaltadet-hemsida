@@ -1,10 +1,10 @@
 /* GestaltaDets grafiska profil för sajten: färgerna, typen och måtten som gör
-   katalogen till GestaltaDets. Vad valen betyder står i grafisk-profil.md bredvid;
+   hemsidan och katalogen till GestaltaDets. Vad valen betyder står i grafisk-profil.md bredvid;
    den här filen är den enda källan till värdena.
 
    Hur filen når sidorna står i grafisk-profil.md, under "Hur profilen når
-   sidorna". Allt som inte står här är interlinguas: tabeller, listor,
-   formulär, bildvisning. */
+   sidorna". Allt som inte står här har en egen stilmall: hemsidans är
+   builder/page.css, och katalogens är interlinguas. */
 
 :root {
   --gd-bakgrund: #F5EFE6;       /* varm sand */
@@ -28,9 +28,9 @@
   }
 }
 
-/* Profilens värden i interlinguas egna variabler. page.css och graph.css
+/* Profilens värden i interlinguas egna variabler. Interlinguas stilmallar
    använder dem i alla sina regler, så sidan byter utseende utan att reglerna
-   skrivs om här. Variablerna som inte står här behåller interlinguas värden. */
+   skrivs om här. Hemsidans stilmall använder samma namn. Variablerna som inte står här behåller interlinguas värden. */
 :root {
   --color-text: var(--gd-text);
   --color-background: var(--gd-bakgrund);
@@ -40,7 +40,7 @@
   --color-rule: var(--gd-linje);
   --color-rule-light: var(--gd-linje);
   --color-wash: var(--gd-yta);
-  --font-size: 1.0625rem;   /* 17 px: v1 säger 16 till 18 */
+  --font-size: 1.0625rem;   /* 17 px */
   --line-height: 1.6;
 }
 

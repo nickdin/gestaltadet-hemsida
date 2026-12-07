@@ -23,6 +23,13 @@ def test_drawing_is_shown_from_the_catalogue_with_a_link_to_the_drawings_page(ho
     ) in page
 
 
+def test_drawing_that_shares_its_paragraph_stops_the_build(home):
+    drawing = "![Karta](https://gestaltadet.se/katalog/drawing/layout/Exempel/Karta.drawio.svg)"
+    home.write("articles/formagan.md", f"# Förmågan\n\n{drawing}\n{drawing}\n")
+    with pytest.raises(BuildError, match="articles/formagan.md: bilden Karta .*eget stycke"):
+        home.build()
+
+
 @pytest.mark.parametrize("text", ["![Karta](<../layout/Exempel/Karta.drawio.svg>)", "Se ![Karta](karta.svg) här."])
 def test_picture_that_is_not_in_the_catalogue_stops_the_build(home, text):
     home.write("articles/formagan.md", f"# Förmågan\n\n{text}\n")

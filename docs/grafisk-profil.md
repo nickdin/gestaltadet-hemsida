@@ -26,7 +26,7 @@ En begränsad palett: varm nog att kännas personlig, återhållsam nog att inte
 | Teal, primär | `#2D6A6A` | `#7FBFBF` | ordmärket, rubriker, länkar |
 | Terrakotta, accent | `#B85C38` | `#E0906B` | det enda som ska stå ut |
 
-Teal är primärfärgen: analytisk klarhet utan att vara korporativt blå. Terrakotta används sparsamt och avsiktligt, aldrig på mer än ett fåtal element samtidigt; på sidan markerar den bara den sida läsaren är på i sidhuvudet. Den ljusa ytan är sand ett steg mörkare, inte den tidigare profilens neutralgrå `#F0F0F0`, som var ritad för vit bakgrund.
+Teal är primärfärgen: analytisk klarhet utan att vara korporativt blå. Terrakotta används sparsamt och avsiktligt, aldrig på mer än ett fåtal element samtidigt; på sidan bär den bara den sida läsaren är på i sidhuvudet. Den ljusa ytan är sand ett steg mörkare, inte den tidigare profilens neutralgrå `#F0F0F0`, som var ritad för vit bakgrund.
 
 Kontrasten är mätt med den formel webbläsare och tillgänglighetsreglerna (WCAG) använder, där text behöver 4,5 mot sin bakgrund. I ljust läge klarar text (12,2), sekundär text (4,3, godtagbar för stor eller sekundär text) och teal (5,4) kravet, men terrakotta (4,0) och den tidigare profilens ljusare teal `#4A9494` (3,1) gör det inte: de är accentfärger för linjer och ytor, inte textfärger på sand. I mörkt läge klarar alla fyra kravet (6,3 till 13,3).
 
@@ -50,7 +50,7 @@ Rubriker skrivs med vanliga gemener och versaler, aldrig enbart versaler, i halv
 
 ## Gränsen mot interlingua
 
-Profilen sätter färgerna, textens storlek och radavstånd, länkfärgen, rubrikerna, sidhuvudets ordmärke och accenten för sidan läsaren är på. Allt annat, tabeller, listor, formulär, bildvisning, är interlinguas sida som den är, så att interlinguas förbättringar kommer katalogen till godo utan att profilen ändras. Stilmallen ska vara kort, och ett värde som inte gör skillnad för GestaltaDet står inte i den.
+Profilen sätter färgerna, textens storlek och radavstånd, länkfärgen, rubrikerna, sidhuvudets ordmärke och accenten för sidan läsaren är på. Allt annat på katalogens sidor, tabeller, listor, formulär, bildvisning, är interlinguas sida som den är, så att interlinguas förbättringar kommer katalogen till godo utan att profilen ändras. Stilmallen ska vara kort, och ett värde som inte gör skillnad för GestaltaDet står inte i den.
 
 ## Hur profilen når sidorna
 

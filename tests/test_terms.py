@@ -36,17 +36,26 @@ def test_code_is_left_as_written(home):
     assert home.page("artiklar/formagan").count("[[C-999 Påhitt]]") == 2
 
 
-@pytest.mark.parametrize("article", ["verksamhetsformagan-och-dess-grannar", "informationskartlaggning"])
+def test_link_in_raw_html_stops_the_build(home):
+    home.write("articles/formagan.md", "# Förmågan\n\n<details>\n[[C-055 Lösning|lösningen]]\n</details>\n")
+    with pytest.raises(BuildError, match=r"articles/formagan.md: \[\[C-055 Lösning\|lösningen\]\].*HTML"):
+        home.build()
+
+
+@pytest.mark.parametrize("article", sorted((REPOSITORY / "articles").glob("*.md")), ids=lambda path: path.stem)
 def test_copy_of_a_real_article_with_an_unknown_id_stops_the_build(home, article):
-    written = (REPOSITORY / "articles" / f"{article}.md").read_text(encoding="utf-8")
-    concepts = sorted(set(re.findall(r"\[\[(C-\d+) ([^|\]]+)", written)))
-    home.list_concepts({"terms": [{"id": id, "term": term, "href": f"file/{id}/index.html"} for id, term in concepts]})
+    written = article.read_text(encoding="utf-8")
+    links = re.findall(r"(\[\[(C-\d+) ([^|\]]+)[^\]]*\]\])", written)
+    assert links, "an article links its terms to the catalogue"
+    home.list_concepts({"terms": [{"id": id, "term": term, "href": f"file/{id}/index.html"} for _, id, term in links]})
     copy = home.source / "articles" / "kopia.md"
     copy.write_text(written, encoding="utf-8")
     home.build()
 
-    copy.write_text(written.replace("[[C-196 Arbetssätt|", "[[C-999 Arbetssätt|", 1), encoding="utf-8")
-    with pytest.raises(BuildError, match=r"articles/kopia\.md: \[\[C-999 Arbetssätt\|arbetssätt\]\]"):
+    link, id, _ = links[0]
+    wrong = link.replace(id, "C-999")
+    copy.write_text(written.replace(link, wrong, 1), encoding="utf-8")
+    with pytest.raises(BuildError, match=re.escape(f"articles/kopia.md: {wrong} pekar på ett begrepp som inte finns")):
         home.build()
 
 

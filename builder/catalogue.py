@@ -11,6 +11,7 @@ from urllib.request import urlopen
 
 from builder.errors import BuildError
 
+ADDRESS = "https://gestaltadet.se/katalog/"  # where the home page's links to the catalogue lead
 LIST = "search-index.json"
 
 

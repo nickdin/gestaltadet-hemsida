@@ -4,15 +4,15 @@ import argparse
 import sys
 from pathlib import Path
 
+from builder.catalogue import ADDRESS
 from builder.errors import BuildError
-from builder.page import CATALOGUE
 from builder.site import build_site
 
 
 def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m builder", description="Bygger hemsidan på gestaltadet.se.")
     parser.add_argument("out", type=Path, help="mappen sidorna skrivs till")
-    parser.add_argument("--catalogue", default=CATALOGUE, help="katalogens adress, eller mappen den är utskriven till (annars %(default)s)")
+    parser.add_argument("--catalogue", default=ADDRESS, help="var listan över begrepp läses: katalogens adress, eller mappen den är utskriven till (annars %(default)s)")
     parser.add_argument("--source", type=Path, default=Path(__file__).parent.parent, help="mappen med hemsidans texter (annars det här repot)")
     options = parser.parse_args(arguments)
     try:

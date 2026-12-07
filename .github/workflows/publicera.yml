@@ -5,7 +5,8 @@
 # Hemsidan byggs efter katalogen, mot listan över begrepp i den katalog som just skrivits ut. En artikel som pekar på
 # ett begrepp som inte finns stoppar därför hela publiceringen, och sajten står kvar som den var.
 #
-# En push i katalogen startar arbetsflödet genom workflow_dispatch.
+# Katalogen ska starta arbetsflödet genom workflow_dispatch vid varje push. Det kopplas in med #2, när gestaltadet.se flyttar hit;
+# till dess publicerar katalogen sig själv, och det här flödet lägger ut sajten på provadressen.
 name: Publicera sajten
 
 on:

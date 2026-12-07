@@ -2,6 +2,10 @@
 
 import re
 
+import pytest
+
+from builder.errors import BuildError
+
 
 def menu(page: str) -> list[tuple[str, str]]:
     nav = re.search(r"<nav.*?</nav>", page, re.DOTALL).group()
@@ -14,6 +18,19 @@ def test_first_page_lists_every_article_by_its_title(home):
     first = home.page("")
     assert '<a href="artiklar/formagan/">Förmågan</a>' in first
     assert '<a href="artiklar/kartlaggning/">Kartläggning &amp; beslut</a>' in first
+
+
+def test_title_is_the_headings_words_without_markup(home):
+    home.write("articles/formagan.md", "```\n# kod\n```\n\n# [[C-055 Lösning|Lösningen]] och *annat*\n")
+    home.build()
+    assert '<a href="artiklar/formagan/">Lösningen och annat</a>' in home.page("")
+    assert "<title>Lösningen och annat - GestaltaDet</title>" in home.page("artiklar/formagan")
+
+
+def test_text_without_title_stops_the_build(home):
+    home.write("articles/formagan.md", "En text.\n")
+    with pytest.raises(BuildError, match="articles/formagan.md: .*titel"):
+        home.build()
 
 
 def test_menu_has_three_choices_on_every_page(home):
