@@ -22,6 +22,16 @@ Ett exempel i en artikel hämtas ur Myndigheten för föreningsstöd eller bosta
 
 En term ur katalogen skrivs `[[C-069 Verksamhetsförmåga|verksamhetsförmåga]]` och blir en länk till begreppets sida. Bygget läser katalogens publicerade lista över begrepp, och den listan är den enda förbindelsen till katalogen. Bygget faller på en länk till ett begrepp som inte finns i listan. Rätta då artikeln efter katalogen: en definition ändras bara i katalogen.
 
-## Ärenden
+## Agent skills
 
-GitHub Issues i `nickdin/gestaltadet-hemsida`, publikt, på svenska. Arbete på katalogen går till `nickdin/gestaltadet-katalog` och arbete på programmet som bygger katalogens sidor till `nickdin/interlingua`.
+### Issue tracker
+
+Ärendena bor i GitHub Issues i `nickdin/gestaltadet-hemsida`, publikt, på svenska. Arbete på katalogen går till `nickdin/gestaltadet-katalog` och arbete på programmet som bygger katalogens sidor till `nickdin/interlingua`. Tavlan är https://github.com/users/nickdin/projects/24. Se `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Två etiketter per öppet ärende: en typ (`bug`, `enhancement`, `question`) och en status (de fem standardrollerna plus `parked`), samt ämnesetiketten `needs-grilling`. Se `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: en `GLOSSARY.md` och en `docs/adr/` i roten, skapade först när de behövs; begreppen definieras bara i katalogen. Se `docs/agents/domain.md`.
