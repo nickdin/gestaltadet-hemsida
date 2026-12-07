@@ -1,0 +1,82 @@
+# Bygger och publicerar hela sajten: hemsidan i roten och begreppskatalogen under /katalog/.
+#
+# Katalogen (nickdin/gestaltadet-katalog) skrivs ut av interlinguas publish-kommando (nickdin/interlingua, privat).
+# Arbetsflödet läser det repot med en läsnyckel (deploy key) som ligger som hemligheten INTERLINGUA_DEPLOY_KEY.
+# Hemsidan byggs efter katalogen, mot listan över begrepp i den katalog som just skrivits ut. En artikel som pekar på
+# ett begrepp som inte finns stoppar därför hela publiceringen, och sajten står kvar som den var.
+#
+# En push i katalogen startar arbetsflödet genom workflow_dispatch.
+name: Publicera sajten
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: hemsida
+
+      # Hela historiken hämtas: katalogens sida Historik läses ur varje commit.
+      - uses: actions/checkout@v7
+        with:
+          repository: nickdin/gestaltadet-katalog
+          path: katalog
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Hemsidans prov
+        working-directory: hemsida
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements-dev.txt
+          .venv/bin/pytest
+
+      - name: Läsnyckel till interlingua
+        env:
+          KEY: ${{ secrets.INTERLINGUA_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Installera interlingua
+        run: pip install "git+ssh://git@github.com/nickdin/interlingua.git"
+
+      - name: Skriv ut katalogen
+        run: interlingua publish katalog "$RUNNER_TEMP/site/katalog"
+
+      - name: Bygg hemsidan
+        working-directory: hemsida
+        run: .venv/bin/python -m builder "$RUNNER_TEMP/site" --catalogue "$RUNNER_TEMP/site/katalog"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  publicera:
+    needs: bygg
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -2,8 +2,6 @@
 
 Hemsidan på [gestaltadet.se](https://gestaltadet.se/): första sidan, artiklarna och sidan Om mig. Begreppskatalogen under `/katalog/` är en del av samma sajt men har ett eget repo, [gestaltadet-katalog](https://github.com/nickdin/gestaltadet-katalog).
 
-Repot är nytt. Artiklarna ligger kvar i katalogen tills hemsidan kan ta emot dem; ärendena här säger vad som återstår.
-
 ## Vad som hör hit
 
 - **Artiklarna.** En artikel resonerar om ett ämne och bygger på katalogens begrepp. En text som förklarar själva katalogen är ett dokument och hör till katalogen.
@@ -17,10 +15,39 @@ Katalogen publicerar en lista över sina begrepp med adress. Hemsidan läser lis
 
 Programmet som bygger katalogens sidor, interlingua, vet inte att hemsidan finns.
 
+Tills katalogen har den listan ([interlingua #1607](https://github.com/nickdin/interlingua/issues/1607)) läser bygget katalogens `search-index.json`, som har id, termer och adress för varje begrepp som inte är utfasat. En länk godtas när både id:t och termen står där.
+
+## Bygga och publicera
+
+```
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/pytest
+.venv/bin/python -m builder _site
+```
+
+Det sista kommandot bygger hemsidan i mappen `_site`, mot listan på gestaltadet.se. `--catalogue` pekar ut en annan katalog, en adress eller en mapp.
+
+- `articles/` har artiklarna. Filnamnet blir adressen: `articles/informationskartlaggning.md` blir `/artiklar/informationskartlaggning/`. En ny fil här är en ny artikel på första sidan.
+- `pages/om-mig.md` är sidan Om mig.
+- `docs/grafisk-profil.md` och `docs/grafisk-profil.css` är den grafiska profilen.
+- `builder/` är byggprogrammet.
+
+Arbetsflödet `.github/workflows/publicera.yml` publicerar hela sajten: det skriver ut katalogen under `/katalog/`, bygger hemsidan mot den och lägger ut båda. Ett fel i en artikel stoppar alltså också en ny version av katalogen, och sajten står kvar som den var.
+
 ## Regler för texterna
 
 - **Svenska och klarspråk.** Det viktigaste först, ett ämne per stycke, en tanke per mening.
-- **Varje text säger vem som skrivit den.** En text har ett av fyra lägen: skriven av Nicklas; skriven av Nicklas, redigerad av AI och godkänd; skriven av AI, granskad och godkänd av Nicklas; skriven av AI, inte granskad. En text bär en märkning för hela texten.
+- **Varje text säger vem som skrivit den.** En text har ett av fyra lägen: skriven av Nicklas; skriven av Nicklas, redigerad av AI och godkänd; skriven av AI, granskad och godkänd av Nicklas; skriven av AI, inte granskad. En text bär en märkning för hela texten, överst i filen. En text utan märkning stoppar bygget.
+
+  ```
+  ---
+  authorship: ai-approved
+  approved: 2026-11-24
+  ---
+  ```
+
+  Lägena heter i filen `owner`, `owner-ai-edited`, `ai-approved` och `ai-unreviewed`. De två i mitten har också dagen för godkännandet.
 - **Ingen verklig organisation i en artikel.** Exemplen hämtas ur katalogens två påhittade organisationer, Myndigheten för föreningsstöd och bostadsbolaget. Sidan Om mig är undantaget.
 
 ## Licens

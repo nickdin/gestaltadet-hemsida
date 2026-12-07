@@ -1,0 +1,71 @@
+/* GestaltaDets grafiska profil för sajten: färgerna, typen och måtten som gör
+   katalogen till GestaltaDets. Vad valen betyder står i grafisk-profil.md bredvid;
+   den här filen är den enda källan till värdena.
+
+   Hur filen når sidorna står i grafisk-profil.md, under "Hur profilen når
+   sidorna". Allt som inte står här är interlinguas: tabeller, listor,
+   formulär, bildvisning. */
+
+:root {
+  --gd-bakgrund: #F5EFE6;       /* varm sand */
+  --gd-text: #2C2C2C;           /* kolgrå, aldrig rent svart */
+  --gd-text-sekundar: #707070;  /* sekundär text, förklaringar */
+  --gd-linje: #D4D4D4;          /* tunna gränser och tabellinjer */
+  --gd-yta: #EDE6DA;            /* kodrutor och andra ytor, sand ett steg mörkare */
+  --gd-teal: #2D6A6A;           /* primärfärg: ordmärket, länkar, rubriker */
+  --gd-terrakotta: #B85C38;     /* accent: det enda som ska stå ut, aldrig som text på sand */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gd-bakgrund: #1E1C19;     /* varmt mörkgrå, sandens motsvarighet */
+    --gd-text: #E9E3D9;         /* varmt benvit */
+    --gd-text-sekundar: #A39D93;
+    --gd-linje: #3A3733;
+    --gd-yta: #2A2723;
+    --gd-teal: #7FBFBF;         /* ljus teal, läsbar som text på det mörka */
+    --gd-terrakotta: #E0906B;   /* ljus terrakotta, läsbar som text på det mörka */
+  }
+}
+
+/* Profilens värden i interlinguas egna variabler. page.css och graph.css
+   använder dem i alla sina regler, så sidan byter utseende utan att reglerna
+   skrivs om här. Variablerna som inte står här behåller interlinguas värden. */
+:root {
+  --color-text: var(--gd-text);
+  --color-background: var(--gd-bakgrund);
+  --color-link: var(--gd-teal);
+  --color-link-visited: var(--gd-teal);
+  --color-link-active: var(--gd-teal);
+  --color-rule: var(--gd-linje);
+  --color-rule-light: var(--gd-linje);
+  --color-wash: var(--gd-yta);
+  --font-size: 1.0625rem;   /* 17 px: v1 säger 16 till 18 */
+  --line-height: 1.6;
+}
+
+/* Regler för det interlinguas variabler inte når: rubrikerna, ordmärket,
+   versionsväljarens etikett, kryssrutelistans ram och accenten. */
+
+h1, h2, h3, h4 {
+  color: var(--gd-teal);
+  font-weight: 600;
+  text-transform: none;   /* aldrig enbart versaler */
+}
+
+/* Ordmärket: GestaltaDet i halvfet teal, utan understrykning. Ingen symbol. */
+header .site, header .site a { color: var(--gd-teal); font-weight: 600; text-decoration: none; }
+.switcher-label { color: var(--gd-text-sekundar); opacity: 1; }
+
+/* Kryssrutelistan ritar sin ram med interlinguas starka linjefärg, som också
+   ramar in definitionen. Profilen ger bara listan den tunna linjen. */
+.tick-list { border-color: var(--gd-linje); }
+
+/* Sidan läsaren är på: det enda i sidhuvudet som får accentfärgen. */
+nav a[aria-current="page"] { color: var(--gd-terrakotta); }
+
+/* Raden och märket för en text som är skriven av AI och inte granskad har en
+   egen dämpad färg: den grå färgen för förklaringar, ingen varningsfärg. Raden
+   och märkena för de tre andra lägena står i sidans textfärg, blandad med lite
+   av bakgrundens färg. */
+.authorship-ai-unreviewed a { color: var(--gd-text-sekundar); }
