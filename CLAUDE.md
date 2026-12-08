@@ -14,6 +14,10 @@ Nicklas skriver hemsidans texter själv. Varje text bär en märkning för hela 
 - Nicklas godkänner, en namngiven text i taget. Skriv in godkännandet med datum när han pekat ut texten.
 - En ordändring av Claude i en text som Nicklas skrivit eller godkänt ändrar textens läge. Säg det innan du ändrar. Två ändringar behåller läget: att texten flyttas eller får en ändrad länk, och ett exakt byte av ett ord mot ett annat som Nicklas beställt.
 
+## Första utkastet
+
+Nicklas skriver första utkastet. Claude skriver inget utkast till en artikel, första sidan eller Om mig och föreslår ingen lydelse förrän utkastet finns. Sedan prövar Claude utkastet mot exempel och klarspråksreglerna och säger var det brister; den nya lydelsen skriver Nicklas. Undantag gäller bara när Nicklas säger "skriv ändå" om en namngiven text (Nicklas, 2026-12-08, på prov).
+
 ## Exemplen kommer ur katalogens två organisationer
 
 Ett exempel i en artikel hämtas ur Myndigheten för föreningsstöd eller bostadsbolaget, de två påhittade organisationerna i katalogens `docs/exempel/`. Lag och allmänna ramverk nämns fritt. Det gäller också commit-meddelanden och ärenden. Sidan Om mig säger var Nicklas arbetat; ingen annan text nämner en verklig arbetsgivare, enhet, system eller internt dokument.
